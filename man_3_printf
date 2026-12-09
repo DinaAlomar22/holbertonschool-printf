@@ -1,0 +1,48 @@
+.TH _PRINTF 3 "December 2026" "holbertonschool-printf" "Library Functions Manual"
+.SH NAME
+_printf \- formatted output conversion
+.SH SYNOPSIS
+.nf
+.B #include \(dqmain.h\(dq
+.PP
+.BI "int _printf(const char *" format ", ...);"
+.fi
+.SH DESCRIPTION
+The function
+.B _printf
+produces output according to a
+.I format
+and writes it to standard output, using the
+.BR write (2)
+system call.
+.PP
+The format string is composed of zero or more directives: ordinary characters, which are copied unchanged to the output, and conversion specifications, each of which starts with the character
+.BR % .
+.SS Conversion specifiers
+.TP
+.B c
+The argument is converted to a character and printed.
+.TP
+.B s
+The argument must be a pointer to a string. The string is printed up to, but not including, the terminating null byte. If the pointer is NULL, "(null)" is printed.
+.TP
+.B d, i
+The int argument is converted to signed decimal notation and printed.
+.TP
+.B %
+A
+.B %
+is printed. No argument is converted.
+.PP
+An unknown specifier is printed as it is. Flags, field width, precision and length modifiers are not handled.
+.SH RETURN VALUE
+Upon success, the number of characters printed (excluding the null byte used to end output to strings) is returned. If
+.I format
+is NULL, if it ends with a lone
+.BR % ,
+or if a write error occurs, \-1 is returned.
+.SH SEE ALSO
+.BR printf (3),
+.BR write (2)
+.SH AUTHOR
+Fnoun Alamri
