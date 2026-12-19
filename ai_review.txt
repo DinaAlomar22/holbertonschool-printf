@@ -1,0 +1,12 @@
+>>> PASTE THE COMPLETE AI RESPONSE HERE, EXACTLY AS RECEIVED. <<<
+>>> Do not edit it. Also write at the top: the AI tool name and version, and the date. <<<
+
+AI tool: ____________________
+Version/model: ______________
+Date: _______________________
+
+--- RESPONSE START ---
+
+(paste here)
+
+--- RESPONSE END ---
