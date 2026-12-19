@@ -1,0 +1,9 @@
+# Task 3 – Analysis and Critique of AI Feedback
+
+## 1. Ground truth I verified myself (before judging the AI)
+
+| # | Fact about my code | How I verified it |
+|---|--------------------|-------------------|
+| G1 | One `write` per character, no buffering | `strace -c -e trace=write`: 12 calls for 12 characters |
+| G2 | No dynamic memory is used at all | `grep` for `malloc/calloc/realloc/free` is empty; Valgrind: 0 allocs, 0 frees, no leaks |
+| G3 | `INT_MIN` is handled correctly (`-(unsigned int)n` is well defined) |
