@@ -1,0 +1,36 @@
+TEST RESULTS (code not modified; separate test file test_main.c)
+Environment: Ubuntu 24.04, gcc, glibc 2.39, x86-64
+
+1) Compilation with strict flags (library files only)
+   gcc -Wall -Wextra -Werror -pedantic _printf.c print_number.c -c
+   Result: compiled with no warnings.
+
+2) Output comparison (_printf vs standard printf, stdout set unbuffered in the test)
+   Hello world         mine=12 std=12   -> identical
+   (null)              mine=7  std=7    -> identical (NULL %s)
+   -2147483648         mine=12 std=12   -> identical (INT_MIN)
+   "%d %i" with 0,-0   -> "0 0", mine=4
+   "100%%\n"           -> "100%", mine=5
+   "%z\n"              -> "%z", mine=3   (unknown specifier printed as-is)
+   "abc%"              -> prints "abc" THEN returns -1 (partial output)
+   _printf(NULL)       -> returns -1, prints nothing
+   Extra: "%d %s %c %i|" with 42,"abc",'x',-7 -> "42 abc x -7|" ret=13
+          "%s%s%s" with a,b,c -> "abc" ret=4 ; "%c%c" -> "ok" ret=3 ; "" -> ret=0
+
+3) Valgrind (valgrind --leak-check=full --show-leak-kinds=all ./test_printf)
+   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+   All heap blocks were freed -- no leaks are possible
+   ERROR SUMMARY: 0 errors from 0 contexts
+
+4) Sanitizers (gcc -fsanitize=address,undefined -g)
+   No errors reported.
+   NOTE: sanitizers do NOT detect the va_list-passed-by-value problem.
+
+5) strace (strace -c -e trace=write)
+   Program: _printf("Hello %s\n", "world")  (12 characters)
+   Result: 12 write calls -> exactly 1 write per character.
+   Full test program: 57 write calls (includes the std printf calls, unbuffered).
+
+6) Error handling: stdout closed (./t_extra >&-)
+   _printf returns -1 for every non-empty format (write fails with EBADF).
+   _printf("") still returns 0 (no write is attempted).
