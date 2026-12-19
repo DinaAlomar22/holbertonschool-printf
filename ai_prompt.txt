@@ -1,0 +1,21 @@
+You are acting as a senior C systems programmer performing a code review.
+Below is the complete source code of a custom implementation of printf in C
+(all .c and .h files). Each file is separated by a "===== FILE: name =====" header.
+
+Please REVIEW the code only. Provide feedback on the following areas:
+
+1. Code structure and readability
+2. Logical correctness (does it behave like the standard printf for the supported specifiers?)
+3. Memory safety and low-level concerns (allocation, ownership, lifetimes, buffer overflows, leaks)
+4. Edge cases and undefined behavior (NULL pointers, invalid specifiers, INT_MIN, empty strings, trailing '%', etc.)
+5. Efficiency and architectural decisions (buffering, number of write calls, design trade-offs)
+
+Rules:
+- Do NOT rewrite the code.
+- Do NOT optimize or refactor the code.
+- Do NOT provide fixed or corrected versions of the code.
+- Only describe issues, risks, and observations, and reference the file and function where each one occurs.
+- For each issue, state your confidence level (high / medium / low) and explain your reasoning.
+- If you are unsure about something, say so explicitly instead of guessing.
+
+[FULL CODE FROM printf_full_code.txt PASTED HERE]
