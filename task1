@@ -1,0 +1,24 @@
+# Task 1 – Focus Area Selection
+
+## Selected Focus Area
+
+**Output Buffering & Write Optimization**
+
+## Justification
+
+My `_printf` implementation produces output through `_putchar`, which calls `write(1, &c, 1)` once per character. There is no buffer, so a format string that prints 12 characters results in 12 system calls.
+
+I confirmed this with:
+
+```bash
+strace -c -e trace=write ./a.out
+```
+
+which reported exactly **12 `write` calls** for `_printf("Hello %s\n", "world")`.
+
+This area is technically relevant in a printf implementation for four reasons:
+
+1. **Performance:** A system call is far more expensive than a normal function call, so output strategy dominates the cost of `printf`.
+2. **Atomicity:** With one `write` per character, output from two processes or threads can interleave in the middle of a line. A buffered implementation writes whole chunks.
+3. **Error handling:** Every `_putchar` call can fail, so a failure can happen in the middle of a conversion and leave partial output. This is also why `_printf("abc%")` prints `abc` and then returns `-1`.
+4. **Design trade-offs:** A
