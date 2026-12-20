@@ -45,4 +45,4 @@ or if a write error occurs, \-1 is returned.
 .BR printf (3),
 .BR write (2)
 .SH AUTHOR
-Fnoun Alamri
+Dina Alomar
